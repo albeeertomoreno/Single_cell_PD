@@ -1,0 +1,14 @@
+# Ignore everything inside Data but keep the folder
+Data/*
+!Data/.gitkeep
+
+# Ignore Python cache (recommended)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore temporary editor files
+*.swp
+*.swo
+*~
