@@ -1,0 +1,5 @@
+Until loading the files in data_preparation_CPU_approach_ evrything was run in local. in order to create the h5ad file we run the function in a cluster with the create_h5ad.py file
+
+we tried to keep all the cells also the ones that are not da neurons, labeled in the function we used to create h5ad file as unkown, they were originally nan.
+
+A filter h5ad has been created in the integration notebook. The data files in the Data path that are refered  will not be applied in github.
