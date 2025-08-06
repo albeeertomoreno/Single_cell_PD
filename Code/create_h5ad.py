@@ -142,5 +142,5 @@ def create_h5ad_memory_safe(df_filtered, obs, output_file, max_memory_gb=32):
 adata = create_h5ad_memory_safe(
     df_filtered=df_filtered,
     obs=obs,
-    output_file="../data/PD_LBD_control_nuclei_labeled_for_scvi.h5ad"
+    output_file="../Data/PD_LBD_control_nuclei_labeled_for_scvi.h5ad"
 )
