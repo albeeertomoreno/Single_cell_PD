@@ -12,20 +12,22 @@
 ## Project structure
 
     .
-    ├── code/
+    ├── Legacy_Code/            # 
     │   └──
-    ├── Date/
+    ├── Metadata/               #
     │   ├──
-    ├── notebooks/
-    ├── src/                                #
-    |   ├── _init_.py                       # 
-    │   ├── .py                          # 
-    │   ├── .py                       # 
-    │   ├── .py                    #
+    ├── Notebooks/              #
+    ├── R/
+    |    ├──                    #
+    ├── src/                    #
+    |   ├── _init_.py 
+    │   ├── clustering.py       #
+    │   ├── integration.py      #
+    │   ├── ml_task.py          #
     ├── .gitignore
-    ├── single_cell_PD.yml            # Micromamba environment dependences to ensure reproducibility
+    ├── single_cell_PD.yml      # Micromamba environment dependences to ensure reproducibility
     ├── README.md
-    └── setup.py            # Package setup python script used for editable pip installation
+    └── setup.py                # Package setup python script used for editable pip installation
 
 ## Installation
 
@@ -43,7 +45,7 @@ git clone [[single_cell_PD](https://github.com/NeoCorteX33/Bioinfomatic-Analysis
 
 cd single_cell_PD
 
-### 3. Setup micromamba environment
+### 3. Setup the virtual conda/micromamba environment
 
 Create environment and activate the micromamba environment by:
 
@@ -51,7 +53,7 @@ micromamba env create -f single_cell_PD.yml
 
 micromamba activate single_cell_PD
 
-### 4. Install the project as an editable package using pip
+### 4. Install the project as editable package using pip configured by setup.py
 
 pip install -e .
 
@@ -61,6 +63,6 @@ pip install -e .
 
 2. Navigate to the notebooks/ directory.
 
-3. Open the notebooks sequentially first EDA.ipynb and then ML_analysis.ipynb .
+3. Open the Single Cell Complete Analysis and then the Classification with ML notebooks in that order.
 
-4. **Important:** Ensure that the notebooks you opened are using the ex_2 as the python kernel.
+4. **Important:** Ensure that the notebooks you opened are using the correct single_cell_PD python kernel.
