@@ -1,16 +1,16 @@
-# Ignore everything inside Data but keep the folder
-Data/*
-!Data/.gitkeep
+# Tensorboard logging
+Notebooks/scvi_logs/pd_lbd_integration_v1/version_0
+
+# Plots
+Plots
+
+# Large metadata files
+Metadata
 
 # Ignore Python cache (recommended)
 __pycache__/
 *.pyc
 *.pyo
-
-# Ignore temporary editor files
-*.swp
-*.swo
-*~
 
 # Ignore Jupyter notebook checkpoints
 .ipynb_checkpoints/

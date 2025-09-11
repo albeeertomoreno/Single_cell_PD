@@ -8,11 +8,10 @@ library(dplyr)
 library(readxl)
 library(Matrix)
 library(ggplot2)
-setwd("/home/sotoscortex/Desktop/Team_Project/Kamath_Data")
+setwd("../")
 
-donors <- read_xlsx("/home/sotoscortex/Downloads/41593_2022_1061_MOESM3_ESM.xlsx")
-
-neuro_metadata <- "/home/sotoscortex/Desktop/Team_Project/Kamath_Data/METADATA_PD.tsv"
+donors <- read_xlsx("../Metadata/Donor_IDs.xlsx")
+neuro_metadata <- "../Metadata/METADATA_PD.tsv"
 external_metadata <- read.delim(neuro_metadata, sep = "\t", header = TRUE)
 external_metadata <- external_metadata[-1, ]
 
@@ -27,7 +26,8 @@ cell_barcodes_from_matrix <- colnames(bp_neuro)
 head(cell_barcodes_from_matrix)
 
 # Check how many of the cells in our matrix have corresponding metadata entries.
-matching_barcodes <- intersect(cell_barcodes_from_matrix, external_metadata$NAME)
+matching_barcodes <- intersect(cell_barcodes_from_matrix,
+                               external_metadata$NAME)
 
 cat("Number of cells in the matrix:", length(cell_barcodes_from_matrix), "\n")
 cat("Number of cells in the metadata:", nrow(external_metadata), "\n")
@@ -38,7 +38,8 @@ rownames(metad) <- metad$NAME
 
 init_object <- CreateSeuratObject(counts = bp_neuro, project = "kamath_metanal")
 
-init_object[["percent.mt"]] <- PercentageFeatureSet(init_object, pattern = "^MT-")
+init_object[["percent.mt"]] <- PercentageFeatureSet(init_object,
+                                                    pattern = "^MT-")
 
 # Incorporate the edited metadata to the Seurat object
 neuro_complete <- AddMetaData(
@@ -48,9 +49,9 @@ neuro_complete <- AddMetaData(
 
 # Now, apply the cell-level QC filters
 seurat_filtered <- subset(neuro_complete, subset =
-                            nFeature_RNA > 500 &
-                            nFeature_RNA < 12000 &
-                            percent.mt < 10
+    nFeature_RNA > 500 &
+    nFeature_RNA < 12000 &
+    percent.mt < 10
 )
 
 # Check the number of cells remaining
@@ -98,11 +99,14 @@ p3 <- ggplot(neuro_complete@meta.data, aes(x = percent.mt)) +
        x = "Percentage",
        y = "Number of Cells") +
   theme_classic() +
-  geom_vline(xintercept = 10, linetype = "dashed", color = "red") # THRESHOLD OF 10%
+  geom_vline(xintercept = 10, linetype = "dashed",
+             color = "red") # THRESHOLD OF 10%
 
 # Plot comparison of features and mitochondrial percentage
-p4 <- FeatureScatter(neuro_complete, feature1 = "nCount_RNA", feature2 = "percent.mt", group.by = "donor_id")
-p5 <- FeatureScatter(neuro_complete, feature1 = "nCount_RNA", feature2 = "nFeature_RNA", group.by = "donor_id")
+p4 <- FeatureScatter(neuro_complete, feature1 = "nCount_RNA",
+                     feature2 = "percent.mt", group.by = "donor_id")
+p5 <- FeatureScatter(neuro_complete, feature1 = "nCount_RNA",
+                     feature2 = "nFeature_RNA", group.by = "donor_id")
 
 # Calculate the number of cells each gene is detected in
 n_cells_per_gene <- rowSums(neuro_complete[["RNA"]]$counts > 0)
@@ -114,7 +118,8 @@ gene_stats_df <- data.frame(
 # Filter for genes detected in less than 3 cells
 genes_lt_10_cells <- subset(gene_stats_df, n_cells < 3)
 list_of_genes <- genes_lt_10_cells$gene
-cat("Found", length(list_of_genes), "genes that are detected in less than 3 cells.\n\n")
+cat("Found", length(list_of_genes),
+    "genes that are detected in less than 3 cells.\n\n")
 cat("Example of the first 20 genes in this list:\n")
 print(head(list_of_genes, 20))
 
@@ -130,12 +135,10 @@ p6 <- ggplot(gene_stats_df, aes(x = n_cells + 1)) +
   geom_vline(xintercept = 3 + 1, color = "red", linetype = "dashed", size = 1) +
   theme_classic()
 
-
-
-
 # Convert the Seurat object directly to an h5ad file
 # The function automatically recognizes the input is a Seurat object.
-sceasy::convertFormat(brain, from="seurat", to="anndata", outFile='kamath_ready.h5ad')
+sceasy::convertFormat(brain, from = "seurat", to = "anndata",
+                      outFile = "kamath_ready.h5ad")
 
 # 2. Create a new assay in the old format. We will NOT overwrite the original.
 #    We are converting the Assay5 object to the older 'Assay' class.
@@ -160,17 +163,3 @@ Convert(h5seurat_path, dest = "h5ad", overwrite = TRUE)
 # 5. (Optional but recommended) Clean up the intermediate .h5seurat file
 cat("Step 3: Cleaning up intermediate file...\n")
 file.remove(h5seurat_path)
-
-cat("\nProcess complete.\n")
-cat("Your entire dataset has been successfully saved to a single file:", h5ad_path, "\n")
-
-brain <- NormalizeData(seurat_filtered, normalization.method = "LogNormalize")
-brain <- FindVariableFeatures(brain)
-brain <- ScaleData(brain)
-brain <- RunPCA(brain)
-
-brain <- FindNeighbors(brain, dims = 1:30, reduction = "pca")
-brain <- FindClusters(brain, resolution = 2, cluster.name = "unintegrated_clusters")
-
-
-brain <- RunUMAP(brain, dims = 1:30, reduction = "pca", reduction.name = "umap.unintegrated")
