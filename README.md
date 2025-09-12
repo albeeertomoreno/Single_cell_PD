@@ -4,26 +4,26 @@
 
 ## Key Components
 
-- **Exploratory Data Analysis**:
-- **Model Training**:
-- **Model performance evaluation**:
-- **Overfitting Analysis**:
+- **Importing data and QC**:
+- **Selection of highly variable genes**:
+- **Integration with scvi**:
+- **Data clustering**:
+- **Cluster annotation**:
+- **Preparing data for ML**:
+- **ML for classification**:
 
 ## Project structure
 
     .
-    ├── Legacy_Code/            # 
-    │   └──
-    ├── Metadata/               #
-    │   ├──
-    ├── Notebooks/              #
+    ├── Legacy_Code/            # Depreciated code and notebooks
+    ├── Notebooks/              # Jupyter notebooks that contain data analysis
     ├── R/
-    |    ├──                    #
-    ├── src/                    #
+    |   ├── Seurat.R            # Script for importing and checking data
+    ├── src/
     |   ├── _init_.py 
-    │   ├── clustering.py       #
-    │   ├── integration.py      #
-    │   ├── ml_task.py          #
+    │   ├── clustering.py       # Code for data clustering
+    │   ├── integration.py      # Code for data integration
+    │   ├── ml_task.py          # Code for ml experiments
     ├── .gitignore
     ├── single_cell_PD.yml      # Micromamba environment dependences to ensure reproducibility
     ├── README.md
@@ -41,7 +41,7 @@
 
 Clone the assignment repository to your local machine and cd into it.
 
-git clone [[single_cell_PD](https://github.com/NeoCorteX33/Bioinfomatic-Analysis-of-Single-cell-genomic-profiling-of-human-DA-neurons-in-PD.git)]
+git clone [[single_cell_PD](https://github.com/albeeertomoreno/Single_cell_PD.git)]
 
 cd single_cell_PD
 
@@ -66,3 +66,16 @@ pip install -e .
 3. Open the Single Cell Complete Analysis and then the Classification with ML notebooks in that order.
 
 4. **Important:** Ensure that the notebooks you opened are using the correct single_cell_PD python kernel.
+
+## System Specifications for Reproducibility
+
+While the software environment is the most critical factor for reproducibility,
+these hardware details are provided because the full analysis is memory intensive and requires a GPU.
+
+### Hardware & OS Model
+
+**RAM: 58.55 GiB**
+**GPU (Discrete): NVIDIA GeForce RTX 3050 Mobile**
+**CPU: AMD Ryzen 5 6600H (6 Cores, 12 Threads) @ up to 4.56 GHz**
+Operating System: Arch Linux (x86_64)
+Kernel: Linux 6.12.46-1-lts
