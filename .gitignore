@@ -1,14 +1,17 @@
-# Ignore everything inside Data but keep the folder
-Data/*
-!Data/.gitkeep
+# Plots
+Plots
+
+# Large data files
+ML_data
+
+# Large metadata files
+Metadata
 
 # Ignore Python cache (recommended)
 __pycache__/
 *.pyc
 *.pyo
-*.pyd
 
-# Ignore temporary editor files
-*.swp
-*.swo
-*~
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/

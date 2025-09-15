@@ -4,28 +4,30 @@
 
 ## Key Components
 
-- **Exploratory Data Analysis**:
-- **Model Training**:
-- **Model performance evaluation**:
-- **Overfitting Analysis**:
+- **Importing data and QC**:
+- **Selection of highly variable genes**:
+- **Integration with scvi**:
+- **Data clustering**:
+- **Cluster annotation**:
+- **Preparing data for ML**:
+- **ML for classification**:
 
 ## Project structure
 
     .
-    ├── code/
-    │   └──
-    ├── Date/
-    │   ├──
-    ├── notebooks/
-    ├── src/                                #
-    |   ├── _init_.py                       # 
-    │   ├── .py                          # 
-    │   ├── .py                       # 
-    │   ├── .py                    #
+    ├── Legacy_Code/            # Depreciated code and notebooks
+    ├── Notebooks/              # Jupyter notebooks that contain data analysis
+    ├── R/
+    |   ├── Seurat.R            # Script for importing and checking data
+    ├── src/
+    |   ├── _init_.py 
+    │   ├── clustering.py       # Code for data clustering
+    │   ├── integration.py      # Code for data integration
+    │   ├── ml_task.py          # Code for ml experiments
     ├── .gitignore
-    ├── single_cell_PD.yml            # Micromamba environment dependences to ensure reproducibility
+    ├── single_cell_PD.yml      # Micromamba environment dependences to ensure reproducibility
     ├── README.md
-    └── setup.py            # Package setup python script used for editable pip installation
+    └── setup.py                # Package setup python script used for editable pip installation
 
 ## Installation
 
@@ -39,11 +41,11 @@
 
 Clone the assignment repository to your local machine and cd into it.
 
-git clone [[single_cell_PD](https://github.com/NeoCorteX33/Bioinfomatic-Analysis-of-Single-cell-genomic-profiling-of-human-DA-neurons-in-PD.git)]
+git clone [[single_cell_PD](https://github.com/albeeertomoreno/Single_cell_PD.git)]
 
 cd single_cell_PD
 
-### 3. Setup micromamba environment
+### 3. Setup the virtual conda/micromamba environment
 
 Create environment and activate the micromamba environment by:
 
@@ -51,7 +53,7 @@ micromamba env create -f single_cell_PD.yml
 
 micromamba activate single_cell_PD
 
-### 4. Install the project as an editable package using pip
+### 4. Install the project as editable package using pip configured by setup.py
 
 pip install -e .
 
@@ -61,6 +63,19 @@ pip install -e .
 
 2. Navigate to the notebooks/ directory.
 
-3. Open the notebooks sequentially first EDA.ipynb and then ML_analysis.ipynb .
+3. Open the Single Cell Complete Analysis and then the Classification with ML notebooks in that order.
 
-4. **Important:** Ensure that the notebooks you opened are using the ex_2 as the python kernel.
+4. **Important:** Ensure that the notebooks you opened are using the correct single_cell_PD python kernel.
+
+## System Specifications for Reproducibility
+
+While the software environment is the most critical factor for reproducibility,
+these hardware details are provided because the full analysis is memory intensive and requires a GPU.
+
+### Hardware & OS Model
+
+**RAM: 58.55 GiB**
+**GPU (Discrete): NVIDIA GeForce RTX 3050 Mobile**
+**CPU: AMD Ryzen 5 6600H (6 Cores, 12 Threads) @ up to 4.56 GHz**
+Operating System: Arch Linux (x86_64)
+Kernel: Linux 6.12.46-1-lts
