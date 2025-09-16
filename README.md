@@ -1,16 +1,14 @@
 # Proposal for an Improved Bioinformatic Analysis based on data from "Single-cell genomic profiling of human dopamine neurons identifies a population that selectively degenerates in Parkinson’s disease"
 
-## Project Description
-
 ## Key Components
 
-- **Importing data and QC**:
-- **Selection of highly variable genes**:
-- **Integration with scvi**:
-- **Data clustering**:
-- **Cluster annotation**:
-- **Preparing data for ML**:
-- **ML for classification**:
+- **Importing data and QC**
+- **Selection of highly variable genes**
+- **Integration with scvi**
+- **Data clustering**
+- **Cluster annotation**
+- **Preparing data for ML**
+- **ML for classification**
 
 ## Project structure
 
@@ -35,7 +33,9 @@
 
 **Micromamba:** Used for setting a reproducible python virtual environment
 
-**Jupyter Lab or Jupyter Notebook:** Used to run all the notebooks containing the analyses
+**Jupyter Lab or Jupyter Notebook:** Used to run all the notebooks containing the analyses  
+
+**R:** Used to pre-process the data using Seurat_v5 and BPCells  
 
 ### 2. Clone the Repository
 
@@ -45,13 +45,15 @@ git clone [[single_cell_PD](https://github.com/albeeertomoreno/Single_cell_PD.gi
 
 cd single_cell_PD
 
-### 3. Setup the virtual conda/micromamba environment
+### 3. Setup the virtual conda/micromamba environment  
 
 Create environment and activate the micromamba environment by:
 
 micromamba env create -f single_cell_PD.yml
 
-micromamba activate single_cell_PD
+micromamba activate single_cell_PD  
+
+python -m ipykernel install --user --name single_cell_PD --display-name "single cell PD"  
 
 ### 4. Install the project as editable package using pip configured by setup.py
 
@@ -63,9 +65,7 @@ pip install -e .
 
 2. Navigate to the notebooks/ directory.
 
-3. Open the Single Cell Complete Analysis and then the Classification with ML notebooks in that order.
-
-4. **Important:** Ensure that the notebooks you opened are using the correct single_cell_PD python kernel.
+3. **Important:** Ensure that the notebooks you opened are using the correct single_cell_PD python kernel.
 
 ## System Specifications for Reproducibility
 
@@ -74,8 +74,10 @@ these hardware details are provided because the full analysis is memory intensiv
 
 ### Hardware & OS Model
 
-**RAM: 58.55 GiB**
-**GPU (Discrete): NVIDIA GeForce RTX 3050 Mobile**
-**CPU: AMD Ryzen 5 6600H (6 Cores, 12 Threads) @ up to 4.56 GHz**
-Operating System: Arch Linux (x86_64)
-Kernel: Linux 6.12.46-1-lts
+**RAM: 58.55 GiB**  
+
+**GPU (Discrete): NVIDIA GeForce RTX 3050 Mobile**  
+
+**CPU: AMD Ryzen 5 6600H (6 Cores, 12 Threads) @ up to 4.56 GHz**  
+
+**Kernel: Linux 6.12.46-1-lts**  
